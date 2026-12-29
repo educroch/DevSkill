@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 README = ROOT / "README.md"
 OPENCODE_CONFIG = ROOT / ".opencode" / "opencode.jsonc"
+ANTIGRAVITY_CONFIG = ROOT / ".agents" / "skills.json"
 
 PORTABLE_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -63,22 +64,31 @@ class SkillPortabilityTests(unittest.TestCase):
         self.assertIn("`/execucao`", execution)
         self.assertIn("`@execucao`", execution)
         self.assertIn("`subagent`", execution)
+        self.assertIn("Antigravity", execution)
+        self.assertIn("`invoke_subagent`", execution)
 
     def test_commit_skill_avoids_interactive_staging(self):
         commit = read_skill("commit")
         self.assertIn("git apply --cached", commit)
         self.assertIn("terminal interativo", commit)
 
-    def test_readme_documents_both_agents(self):
+    def test_readme_documents_all_agents(self):
         readme = README.read_text(encoding="utf-8")
         self.assertIn("--agent opencode", readme)
         self.assertIn("@planejamento --com-testes", readme)
         self.assertIn("@execucao", readme)
         self.assertIn("@commit", readme)
+        self.assertIn("Antigravity", readme)
+        self.assertIn("~/.gemini/config/skills/", readme)
+        self.assertIn(".agents/skills.json", readme)
 
     def test_opencode_config_loads_repository_skills(self):
         self.assertTrue(OPENCODE_CONFIG.is_file())
         self.assertIn('"./skills"', OPENCODE_CONFIG.read_text(encoding="utf-8"))
+
+    def test_antigravity_config_loads_repository_skills(self):
+        self.assertTrue(ANTIGRAVITY_CONFIG.is_file())
+        self.assertIn('"skills"', ANTIGRAVITY_CONFIG.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
