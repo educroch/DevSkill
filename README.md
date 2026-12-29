@@ -44,10 +44,11 @@ O `--agent opencode` instala em `~/.config/opencode/skills`, de onde o OpenCode 
 
 ### Antigravity
 
-Copie (ou crie links simbólicos de) cada pasta em `skills/` para o diretório de descoberta do Antigravity:
+```sh
+gh skill install educroch/DevSkill --all --scope user --agent antigravity
+```
 
-- **Global (usuário)**: `~/.gemini/config/skills/<nome>/`
-- **Por projeto (workspace)**: `.agents/skills/<nome>/`
+Para o Antigravity CLI, use `--agent antigravity-cli`. No escopo de projeto (`--scope project`, padrão), as skills são instaladas em `.agents/skills`.
 
 No Antigravity, as skills são ativadas por **progressive disclosure**: o agente lê apenas `name` e `description` inicialmente e carrega o `SKILL.md` completo quando relevante para o pedido.
 

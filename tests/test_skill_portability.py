@@ -79,7 +79,7 @@ class SkillPortabilityTests(unittest.TestCase):
         self.assertIn("@execucao", readme)
         self.assertIn("@commit", readme)
         self.assertIn("Antigravity", readme)
-        self.assertIn("~/.gemini/config/skills/", readme)
+        self.assertIn("--agent antigravity", readme)
         self.assertIn(".agents/skills.json", readme)
 
     def test_opencode_config_loads_repository_skills(self):
