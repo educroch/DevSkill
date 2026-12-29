@@ -1,6 +1,6 @@
 # DevSkill
 
-Skills reutilizáveis de desenvolvimento de software para o GitHub Copilot CLI e o OpenCode.
+Skills reutilizáveis de desenvolvimento de software para o GitHub Copilot CLI, o OpenCode e o Antigravity.
 
 ## Skills disponíveis
 
@@ -26,7 +26,7 @@ O planejamento padrão continua sem exigência de testes.
 
 ## Instalação
 
-As skills seguem o formato Agent Skills, então o mesmo pacote e a mesma release atendem ao GitHub Copilot CLI e ao OpenCode.
+As skills seguem o formato Agent Skills, então o mesmo pacote e a mesma release atendem ao GitHub Copilot CLI, ao OpenCode e ao Antigravity.
 
 ### GitHub Copilot CLI
 
@@ -42,21 +42,30 @@ gh skill install educroch/DevSkill --all --scope user --agent opencode
 
 O `--agent opencode` instala em `~/.config/opencode/skills`, de onde o OpenCode descobre as skills automaticamente. Para atualizar as skills instaladas, use `gh skill update`.
 
+### Antigravity
+
+Copie (ou crie links simbólicos de) cada pasta em `skills/` para o diretório de descoberta do Antigravity:
+
+- **Global (usuário)**: `~/.gemini/config/skills/<nome>/`
+- **Por projeto (workspace)**: `.agents/skills/<nome>/`
+
+No Antigravity, as skills são ativadas por **progressive disclosure**: o agente lê apenas `name` e `description` inicialmente e carrega o `SKILL.md` completo quando relevante para o pedido.
+
 ### Como invocar cada skill
 
-| Skill | GitHub Copilot CLI | OpenCode |
-| --- | --- | --- |
-| `planejamento` | `/planejamento` e `/planejamento --com-testes` | `@planejamento` e `@planejamento --com-testes` |
-| `execucao` | `/execucao` | `@execucao` |
-| `commit` | `/commit` | `@commit` |
+| Skill | GitHub Copilot CLI | OpenCode | Antigravity |
+| --- | --- | --- | --- |
+| `planejamento` | `/planejamento` e `/planejamento --com-testes` | `@planejamento` e `@planejamento --com-testes` | pedir o planejamento (com ou sem `--com-testes`) |
+| `execucao` | `/execucao` | `@execucao` | pedir a execução do plano |
+| `commit` | `/commit` | `@commit` | pedir o commit das alterações do plano |
 
 No OpenCode, skills não viram comandos slash: cada skill é carregada pelo ID do diretório e pode ser invocada por menção (`@planejamento`) ou selecionada pelo agente a partir do `description`. No Copilot CLI, os comandos slash continuam iguais.
 
-Ao retomar um plano em contexto novo, use `new_context` no Copilot CLI e `/new` no OpenCode. Para delegar a implementação, use o subagente do Copilot CLI ou a ferramenta `subagent` do OpenCode.
+Ao retomar um plano em contexto novo, use `new_context` no Copilot CLI, `/new` no OpenCode ou inicie uma nova conversa no Antigravity. Para delegar a implementação, use o subagente do Copilot CLI, a ferramenta `subagent` do OpenCode ou `invoke_subagent` no Antigravity.
 
 O skill `planejamento` grava o plano em `.devskill/plans/`. No OpenCode, isso exige o agent `build`, porque o agent `plan` só edita arquivos em `~/.opencode/plan`.
 
-Para editar as skills neste repositório com o OpenCode, o arquivo `.opencode/opencode.jsonc` já carrega `./skills` como fonte local.
+Para editar as skills neste repositório, o arquivo `.opencode/opencode.jsonc` já carrega `./skills` no OpenCode e `.agents/skills.json` registra `skills` no Antigravity.
 
 ## Validação e releases
 
