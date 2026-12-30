@@ -82,6 +82,12 @@ class SkillPortabilityTests(unittest.TestCase):
         self.assertIn("--agent antigravity", readme)
         self.assertIn(".agents/skills.json", readme)
 
+    def test_readme_documents_review_skill_for_all_agents(self):
+        readme = README.read_text(encoding="utf-8")
+        self.assertIn("`/revisao`", readme)
+        self.assertIn("`@revisao`", readme)
+        self.assertIn("pedir uma revisão de código", readme)
+
     def test_opencode_config_loads_repository_skills(self):
         self.assertTrue(OPENCODE_CONFIG.is_file())
         self.assertIn('"./skills"', OPENCODE_CONFIG.read_text(encoding="utf-8"))

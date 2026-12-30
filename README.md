@@ -6,6 +6,7 @@ Skills reutilizáveis de desenvolvimento de software para o GitHub Copilot CLI, 
 
 | Skill | Objetivo |
 | --- | --- |
+| `revisao` | Revisar alterações locais com perspectivas Sonar e Tech Lead antes do commit. |
 | `planejamento` | Analisar uma mudança de software e elaborar um plano de implementação antes de editar. |
 | `execucao` | Executar um plano de implementação aprovado e registrar seu progresso. |
 | `commit` | Criar commits Conventional Commits em pt-BR para as alterações de um plano concluído. |
@@ -56,6 +57,7 @@ No Antigravity, as skills são ativadas por **progressive disclosure**: o agente
 
 | Skill | GitHub Copilot CLI | OpenCode | Antigravity |
 | --- | --- | --- | --- |
+| `revisao` | `/revisao` | `@revisao` | pedir uma revisão de código |
 | `planejamento` | `/planejamento` e `/planejamento --com-testes` | `@planejamento` e `@planejamento --com-testes` | pedir o planejamento (com ou sem `--com-testes`) |
 | `execucao` | `/execucao` | `@execucao` | pedir a execução do plano |
 | `commit` | `/commit` | `@commit` | pedir o commit das alterações do plano |
